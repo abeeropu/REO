@@ -35,11 +35,12 @@
 
 REO is a working prototype, not a platform.
 
-- Routing is covered by a single test (	ests/pipeline.test.ts). There is no eval suite and no CI, so a regression is found by running it again by hand, not by a gate.
+- Routing is covered by a single test (`tests/pipeline.test.ts`). There is no eval suite and no CI, so a regression is found by running it again by hand, not by a gate.
 - REO does not vendor the engines. The router assumes the upstream tool lists it was built against, so an engine update means a manual change here.
 - It is built and run on one machine by one person. Nothing in it is hardened for multi-tenant or unattended production use.
 
-The interesting failure so far: exposing all 238 upstream tools at once made the model invent tool calls that did not exist. Routing a narrower subset per step fixed it. That is the whole thesis of the project - context discipline beats tool coverage.
+The interesting failure so far: exposing all 238 upstream tools at once made the model invent tool calls that did not exist. Routing a narrower subset per step fixed it. That is the thesis of the project - context discipline beats tool coverage.
+
 ---
 
 ## 🎯 Why REO?
